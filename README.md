@@ -43,7 +43,7 @@ Native recompiled implementation for Android powered by ReXGlue and Vulkan rende
 * **29,701 Precompiled Shaders:** Full rendering of environments, characters, enemies, and lighting right out of the box.
 * **Built-in Mesa Turnip Vulkan Driver:** Enabled by default for Adreno GPUs, with a launcher toggle to switch to a custom `.so` driver or the system driver.
 * **In-Launcher Graphics Tweaks:** Adjust internal resolution (`640x360` up to `1280x720`), anisotropic filtering, dynamic lights, particles, shadows, and clear the pipeline cache anytime.
-* **On-Screen Touch Controls** and full audio support.
+* **Full Input & Audio Support:** Play with **on-screen touch controls** or connect a **Bluetooth / USB gamepad** out of the box, alongside full audio playback.
 
 ---
 
