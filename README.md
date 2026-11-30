@@ -1,56 +1,84 @@
-# ALMR-Liddell
-A native ARM64 Android port of Alice: Madness Returns, powered by Xbox 360 static recompilation through ReXGlue, with Vulkan rendering via Renut. Bringing Wonderland to Android.
-# ALMR-Liddell (`v0.1.0-beta`)
+# ALMR-Liddell (`v0.2.0-beta`)
 
-Native recompiled implementation for Android powered by ReXGlue and Vulkan rendering.
+Un port nativo ARM64 para Android de *Alice: Madness Returns*, impulsado por recompilación estática de Xbox 360 mediante ReXGlue y renderizado Vulkan a través de Renut. Llevando el País de las Maravillas a Android.
 
-> **Disclaimer:** This repository does not include or distribute any copyrighted game files, textures, audio, or assets. You must provide the files extracted from your own legal copy of the game.
+> **Aviso legal:** Este repositorio no incluye ni distribuye archivos, texturas, audio ni recursos con derechos de autor. Debes aportar los archivos extraídos de tu propia copia legal del juego.
 
 ---
 
-## Recommended Requirements
-* **OS:** Android 10 or higher with **Vulkan 1.1+** support.
-* **SoC / GPU:** Qualcomm Snapdragon with **Adreno** GPU (includes a built-in Mesa Turnip driver; also supports loading a custom `.so` driver or using the system Vulkan driver).
-* **Storage:** ~8 GB of free space for the `game_root` folder and local pipeline cache.
+## Requisitos recomendados
+- **Sistema operativo:** Android 10 o superior con soporte para **Vulkan 1.1+**.
+- **Procesador / GPU:** Qualcomm Snapdragon con GPU **Adreno** (incluye un driver Mesa Turnip integrado; también permite importar un driver `.so` personalizado o usar el driver Vulkan del sistema).
+- **Almacenamiento:** ~8 GB de espacio libre para los archivos del juego (`.iso` o carpeta `.xex` extraída) y la caché local de pipelines.
 
 ---
 
-## Installation & Setup Guide
+## Guía detallada de instalación y configuración
 
-1. **Download and install the APK**
-   * Head over to the **Releases** section of this repository, download **`ALMR-Liddell-v0.1.0-beta.apk`**, and install it on your Android device.
+### Paso 1: Descargar e instalar el APK
+1. Ve a la sección **Releases** de este repositorio y descarga **`ALMR-Liddell-v0.2.0-beta.apk`**.
+2. Instala el APK en tu dispositivo Android (habilita *"Instalar aplicaciones desconocidas"* si el sistema lo solicita).
 
-2. **Initialize the data directories**
-   * Launch **ALMR-Liddell** once so Android creates the app's internal data folder, then close it.
-   * On the left panel, you will see `✗ Falta contenido en game_root` — this is expected before copying your files.
-
-3. **Copy the game files (`game_root`)**
-   * Connect your phone to a PC via USB (or use a file manager with `Android/data` access, such as *ZArchiver* or *FV File Explorer*).
-   * Navigate to:
-     `Android/data/com.alice.android/files/`
-   * Create a folder named **`game_root`** (if it doesn't already exist) and copy all contents from your legal copy of the game inside it so the final path looks like this:
-     `Android/data/com.alice.android/files/game_root/`
-
-4. **Configure the launcher and play**
-   * Open **ALMR-Liddell** again and verify that the status card displays **`✓ Carpeta game_root lista`**.
-   * On the right panel, select your preferred **Game Language** and pick a **Quick Profile** suited for your hardware.
-   * Tap the green **JUGAR** (Play) button.
-   * *Note:* On first boot, the app will generate `renut_pipelines.bin` locally (all 29,701 shaders are already precompiled inside the APK to prevent missing enemies, broken lighting, or black textures).
+> **Si vienes de `v0.1.0-beta` (importante para no perder tus partidas):**
+> A partir de `v0.2.0-beta`, el proyecto utiliza una firma digital permanente de lanzamiento para que futuras actualizaciones se instalen encima sin borrar datos. Como `v0.1.0-beta` usaba firma de pruebas, Android pedirá desinstalarla **esta única vez**:
+> 1. Antes de desinstalar `v0.1.0-beta`, abre tu gestor de archivos (por ejemplo, *ZArchiver*) y copia las carpetas `user` (partidas guardadas) y `cache` desde `Android/data/com.alice.android/files/` hacia `Descargas`.
+> 2. Desinstala `v0.1.0-beta` e instala `v0.2.0-beta`.
+> 3. Abre el nuevo lanzador una vez, ciérralo y mueve tus carpetas `user` y `cache` de vuelta dentro de `Android/data/com.alice.android/files/`.
 
 ---
 
-## What's Included in `v0.1.0-beta`
-* **29,701 Precompiled Shaders:** Full rendering of environments, characters, enemies, and lighting right out of the box.
-* **Built-in Mesa Turnip Vulkan Driver:** Enabled by default for Adreno GPUs, with a launcher toggle to switch to a custom `.so` driver or the system driver.
-* **In-Launcher Graphics Tweaks:** Adjust internal resolution (`640x360` up to `1280x720`), anisotropic filtering, dynamic lights, particles, shadows, and clear the pipeline cache anytime.
-* **Full Input & Audio Support:** Play with **on-screen touch controls** or connect a **Bluetooth / USB gamepad** out of the box, alongside full audio playback.
+### Paso 2: Cargar los archivos del juego (3 métodos disponibles)
+Gracias al nuevo selector de archivos y carpetas externas, ya no es obligatorio acceder a la carpeta restringida `Android/data/`. Elige el método que prefieras:
+
+#### Método A: Cargar carpeta extraída (`.xex`) desde `Descargas` o tarjeta SD *(Recomendado)*
+1. Copia la carpeta extraída de tu copia legal de Xbox 360 (la que contiene el archivo **`Default.xex`** junto con las carpetas `AliceGame`, `Binaries` y `Engine`) a cualquier ubicación accesible de tu teléfono, como **`Descargas/Alice_XEX`** o tu tarjeta SD.
+2. Abre **ALMR-Liddell**. En el panel derecho, baja hasta la sección **ARCHIVO DEL JUEGO (.ISO O CARPETA)** y toca **`Carpeta del juego (.xex)`**.
+3. Si aparece el aviso **«Permiso para leer carpetas externas»**, toca **`Activar permiso`**, habilita el interruptor para *ALMR-Liddell* en los ajustes de Android y regresa al lanzador. *(Este permiso es necesario para que el motor nativo en C++ pueda leer `Default.xex` fuera de `Android/data/`)*.
+4. En el selector de carpetas de Android, navega hasta **`Descargas/Alice_XEX`** (entra hasta ver la carpeta que contiene directamente `Default.xex`) y pulsa **`Usar esta carpeta`**.
+5. Verifica en la tarjeta izquierda que el indicador cambie a **`✓ Carpeta: Alice_XEX`** en color verde.
+
+#### Método B: Cargar directamente desde imagen de disco (`.iso`)
+1. Guarda tu imagen **`.iso`** del juego en `Descargas` o en la memoria interna/SD.
+2. Abre **ALMR-Liddell**, ve a **ARCHIVO DEL JUEGO (.ISO O CARPETA)** y toca **`Imagen del juego (.iso)`**.
+3. Selecciona tu archivo `.iso` en el explorador del sistema.
+4. Verifica que la tarjeta izquierda muestre **`✓ ISO: [nombre_del_archivo].iso`** en color verde.
+
+#### Método C: Carpeta interna clásica (`game_root`)
+Si no seleccionas ninguna carpeta externa ni `.iso`, el lanzador buscará automáticamente los archivos dentro de `Android/data/com.alice.android/files/game_root/` y mostrará **`✓ Carpeta game_root lista`** cuando detecte contenido.
 
 ---
 
-## Bug Reports & Device Compatibility
-If you run into issues or want to share performance results on your device, please open an **Issue** in this repository and include:
-* **Device model and GPU** (e.g., *Snapdragon 6 Gen 1 / Adreno 710*).
-* **Quick Profile and Vulkan driver** selected in the launcher.
-* The latest **`.log`** file generated inside `Android/data/com.alice.android/files/user/logs/`.
-* ## Performance Notes & Known Behavior
-* **Shader & Pipeline Compilation Stutter:** Even though 29,701 shaders are precompiled inside the APK, your device's Vulkan driver still has to build local pipelines (`renut_pipelines.bin`) the first time you enter new areas or trigger certain visual effects. Brief frame drops or micro-stutters during initial traversal are normal and will smooth out once those areas are cached.
+### Paso 3: Ajustar gráficos e iniciar el juego
+1. En el panel derecho, elige tu **Idioma del juego** (*Español*, *Inglés*, etc.).
+2. Toca **Perfil rápido** para seleccionar la configuración adecuada para tu dispositivo:
+   - **`Adreno 710 · 30 FPS`:** Optimizado para gama media y máxima fluidez.
+   - **`Equilibrado · 75%`:** Balance entre nitidez (960×540), iluminación y rendimiento.
+   - **`Original Xbox 360`:** Calidad visual fiel a la consola original (1280×720 con VSync).
+   - **`Gama Alta · 8 Elite` *(Nuevo)*:** Calidad máxima a resolución nativa 1280×720 con sombras dinámicas, bloom, profundidad de campo, motion blur, desenfoque radial, niebla volumétrica, calcomanías y distancias/LOD al máximo (se activa automáticamente si detecta GPUs insignia como Adreno 740/750/825/830, Immortalis-G720/G925 o Xclipse 940/950).
+   - **`Personalizado`:** Permite activar o desactivar cada efecto individualmente.
+3. Pulsa el botón verde **`JUGAR`**.
+
+---
+
+## Qué incluye `v0.2.0-beta`
+- **29,701 shaders precompilados:** Renderizado completo de escenarios, personajes, enemigos e iluminación desde el primer momento (evita enemigos invisibles, iluminación rota o texturas negras).
+- **Selector nativo de carpetas `.xex` e imágenes `.iso`:** Permite cargar el juego directamente desde `Descargas` o tarjeta SD sin lidiar con los bloqueos de permisos de `Android/data/` en Android 11–16.
+- **Driver Vulkan Mesa Turnip integrado:** Activado por defecto para GPUs Adreno, con opción en el lanzador para cambiar a un driver `.so` personalizado o al driver Vulkan del sistema.
+- **Nuevo perfil gráfico «Gama Alta · 8 Elite» y ajustes avanzados:** Permite modificar resolución interna (de `640x360` hasta `1280x720`), filtrado anisotrópico, luces dinámicas, partículas, sombras, efectos de postprocesado y limpiar la caché de pipelines en cualquier momento.
+- **Protección y autorrecuperación de Vulkan:** Si un driver Turnip personalizado falla durante el arranque, el lanzador detecta el cierre y cambia automáticamente al driver Vulkan del sistema en el siguiente inicio, limpiando además la caché de pipelines incompatible al cambiar de driver.
+- **Pantalla siempre encendida (`FLAG_KEEP_SCREEN_ON`):** Evita que Android atenúe o bloquee la pantalla durante cinemáticas largas o al jugar con mando Bluetooth, previniendo congelamientos por pérdida de superficie Vulkan.
+- **Firma permanente de Release:** Garantiza que todas las futuras versiones puedan instalarse como actualización directa sin perder partidas guardadas.
+- **Soporte completo de controles y audio:** Juega con **controles táctiles personalizables en pantalla** o conecta un **mando Bluetooth / USB** desde el primer instante, junto con reproducción completa de audio.
+
+---
+
+## Notas de rendimiento y comportamiento conocido
+- **Tirones por compilación de shaders y pipelines:** Aunque los 29,701 shaders ya vienen precompilados dentro del APK, el driver Vulkan de tu dispositivo aún debe construir las pipelines locales (`renut_pipelines.bin`) la primera vez que entras a zonas nuevas o activas ciertos efectos visuales. Es normal notar breves caídas de FPS o micro-tirones durante el recorrido inicial; desaparecerán una vez que esas zonas queden guardadas en caché.
+
+---
+
+## Reporte de errores y compatibilidad de dispositivos
+Si encuentras algún problema o quieres compartir resultados de rendimiento en tu dispositivo, abre un **Issue** en este repositorio e incluye:
+- **Modelo de dispositivo y GPU** (por ejemplo, *Snapdragon 6 Gen 1 / Adreno 710* o *Snapdragon 8 Elite / Adreno 830*).
+- **Perfil rápido, origen del juego (`.iso` o carpeta `.xex`) y driver Vulkan** seleccionados en el lanzador.
+- El archivo **`.log`** más reciente generado dentro de `Android/data/com.alice.android/files/user/logs/`.
