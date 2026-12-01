@@ -1,4 +1,4 @@
-# ALMR-Liddell (`v0.2.0-beta`)
+# ALMR-Liddell (`v0.3.0-beta`)
 
 Un port nativo ARM64 para Android de *Alice: Madness Returns*, impulsado por recompilación estática de Xbox 360 mediante ReXGlue y renderizado Vulkan a través de Renut. Llevando el País de las Maravillas a Android.
 
@@ -69,6 +69,30 @@ Si no seleccionas ninguna carpeta externa ni `.iso`, el lanzador buscará autom�
 - **Pantalla siempre encendida (`FLAG_KEEP_SCREEN_ON`):** Evita que Android atenúe o bloquee la pantalla durante cinemáticas largas o al jugar con mando Bluetooth, previniendo congelamientos por pérdida de superficie Vulkan.
 - **Firma permanente de Release:** Garantiza que todas las futuras versiones puedan instalarse como actualización directa sin perder partidas guardadas.
 - **Soporte completo de controles y audio:** Juega con **controles táctiles personalizables en pantalla** o conecta un **mando Bluetooth / USB** desde el primer instante, junto con reproducción completa de audio.
+- ## Controles Táctiles / Touch Controls (v0.3.0-beta)
+
+El port incluye una interfaz táctil diseñada para *Alice: Madness Returns* con iconos temáticos, cámara táctil por deslizamiento y modo de edición completo:
+
+| Control | Acción en el juego | Entrada Xbox |
+| :--- | :--- | :--- |
+| **Joystick izquierdo** | Mover a Alice | `LS` |
+| **Deslizar en pantalla libre** | Rotar cámara (4 niveles de sensibilidad) | `RS` |
+| **Tetera** | Disparar arma a distancia | `RT` |
+| **Cerradura con ojo** | Fijar / enfocar objetivo | `LT` |
+| **Frasco "Bébeme"** | Encogerse / Sentido de encogimiento | `LB` |
+| **Rosa carmesí** | Activar modo Histeria | `L3` |
+| **Espada Vorpal** | Ataque rápido | `X` |
+| **Caballito de madera** | Ataque pesado | `Y` |
+| **Mariposa** | Esquivar | `RB` |
+| **Conejo-bomba** | Soltar bomba de relojería | `B` |
+| **Paraguas** | Saltar / Flotar | `A` |
+| **Molinillo de pimienta** | Cambiar arma a distancia | `D-Pad Right` |
+
+### Personalización y cambio a controles Xbox
+Toca el icono de **Engranaje (Ajustes)** en la esquina superior derecha para abrir la barra de edición:
+- **Mover y redimensionar:** Arrastra cualquier botón y usa dos dedos (pellizco) o `Tamaño -` / `Tamaño +`.
+- **Sensibilidad de cámara (`Cám: Normal`):** Alterna entre **Baja**, **Normal**, **Alta** y **Máx**.
+- **Estilo de interfaz (`HUD: Alice / Xbox`):** Cambia al instante entre el HUD temático de Alice y el mando clásico de Xbox 360 (con sticks `LS`/`RS` y cruceta). Cada modo guarda su propia distribución.
 
 ---
 
