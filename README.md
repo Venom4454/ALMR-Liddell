@@ -1,4 +1,4 @@
-# ALMR-Liddell (`v0.3.0-beta`)
+# ALMR-Liddell (`v0.4.0-beta`)
 
 Un port nativo ARM64 para Android de *Alice: Madness Returns*, impulsado por recompilación estática de Xbox 360 mediante ReXGlue y renderizado Vulkan a través de Renut. Llevando el País de las Maravillas a Android.
 
@@ -94,6 +94,19 @@ Toca el icono de **Engranaje (Ajustes)** en la esquina superior derecha para abr
 - **Sensibilidad de cámara (`Cám: Normal`):** Alterna entre **Baja**, **Normal**, **Alta** y **Máx**.
 - **Estilo de interfaz (`HUD: Alice / Xbox`):** Cambia al instante entre el HUD temático de Alice y el mando clásico de Xbox 360 (con sticks `LS`/`RS` y cruceta). Cada modo guarda su propia distribución.
 
+**Beta v0.4.0 para Android**
+**(`arm64-v8a`) enfocada en compatibilidad de drivers, limpieza de rutas al actualizar y decodificación de texturas.**
+
+### Novedades y cambios
+- **Drivers Vulkan personalizados (`.so` / `.zip`):** Sin driver Turnip integrado; puedes usar el driver del sistema o cargar un driver compatible en formato `.so` o `.zip`.
+- **Decodificación `BC1`–`BC5` en CPU:** Mejor compatibilidad visual en equipos con GPUs Mali/Exynos o controladores con soporte limitado.
+- **Actualización limpia (`alice.toml` y `game_root`):** Limpia configuración residual al actualizar para evitar rutas viejas y sale de forma limpia si la ISO falla al abrirse.
+- **Ajustes en el lanzador y carga de archivos:** Se corrigieron problemas de persistencia de ruta y se añadió soporte para cargar `Default.xex` directamente desde la carpeta `Downloads` además de mejorar el manejo de permisos y selección de archivos.
+
+### Instalación
+1. Descarga el APK desde los archivos de esta release.
+2. Instálalo encima de tu versión actual para conservar datos; si Android marca conflicto de firma, desinstala la anterior primero e instala este APK.
+3. Abre el lanzador, selecciona tu `.iso` o carpeta del juego (y un driver `.so`/`.zip` o el del sistema) y pulsa **JUGAR**.
 ---
 
 ## Notas de rendimiento y comportamiento conocido
