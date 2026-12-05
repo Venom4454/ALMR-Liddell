@@ -1,4 +1,4 @@
-# ALMR-Liddell (`v0.4.0-beta`)
+# ALMR-Liddell (`v0.4.1-beta`)
 
 Un port nativo ARM64 para Android de *Alice: Madness Returns*, impulsado por recompilación estática de Xbox 360 mediante ReXGlue y renderizado Vulkan a través de Renut. Llevando el País de las Maravillas a Android.
 
@@ -102,6 +102,11 @@ Toca el icono de **Engranaje (Ajustes)** en la esquina superior derecha para abr
 - **Decodificación `BC1`–`BC5` en CPU:** Mejor compatibilidad visual en equipos con GPUs Mali/Exynos o controladores con soporte limitado.
 - **Actualización limpia (`alice.toml` y `game_root`):** Limpia configuración residual al actualizar para evitar rutas viejas y sale de forma limpia si la ISO falla al abrirse.
 - **Ajustes en el lanzador y carga de archivos:** Se corrigieron problemas de persistencia de ruta y se añadió soporte para cargar `Default.xex` directamente desde la carpeta `Downloads` además de mejorar el manejo de permisos y selección de archivos.
+- **v0.4.1-beta**
+- Nuevo: en "Reportar un fallo" ahora hay una opción "Abrir Telegram" para enviar errores al grupo de Telegram.
+- El informe sigue generando un .zip con modelo, Android, SoC, GPU, driver y los 3 logs más recientes.
+
+Para reportar un fallo, abre el juego, ve a Reportar un fallo y elige Abrir Telegram.
 
 ### Instalación
 1. Descarga el APK desde los archivos de esta release.
