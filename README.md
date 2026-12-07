@@ -1,4 +1,4 @@
-# ALMR-Liddell (`v0.4.1-beta`)
+# ALMR-Liddell (`v0.5.3-beta`)
 
 Un port nativo ARM64 para Android de *Alice: Madness Returns*, impulsado por recompilación estática de Xbox 360 mediante ReXGlue y renderizado Vulkan a través de Renut. Llevando el País de las Maravillas a Android.
 
@@ -106,7 +106,28 @@ Toca el icono de **Engranaje (Ajustes)** en la esquina superior derecha para abr
 - Nuevo: en "Reportar un fallo" ahora hay una opción "Abrir Telegram" para enviar errores al grupo de Telegram.
 - El informe sigue generando un .zip con modelo, Android, SoC, GPU, driver y los 3 logs más recientes.
 
-Para reportar un fallo, abre el juego, ve a Reportar un fallo y elige Abrir Telegram.
+# ALMR-Liddell v0.5.0-beta
+- Corregido el cierre al iniciar en dispositivos Snapdragon/Adreno sin bufferDeviceAddress (Adreno 610, 650, 725).
+- Los drivers Vulkan personalizados (Turnip) ahora sí se cargan en Adreno.
+- Lowering de shaderInt64: Adreno 610 ahora muestra imagen con el driver del sistema, sin necesitar Turnip.
+- La resolución de render de renut sigue los perfiles bajos (480p) para mejor rendimiento en GPUs débiles.
+- El preset bajo desactiva luces dinámicas/compuestas.
+- Botón Salir dentro del juego, contador de FPS en tiempo real + temperatura de batería, opciones en el editor de controles.
+- El ZIP de reporte de fallos ahora incluye plume_stderr.log para mejores reportes.
+
+## Compatibilidad
+- Snapdragon/Adreno: corre en la mayoría de dispositivos probados (610, 650, 710, 725). Prueba primero el driver del sistema; Turnip/driver personalizado también funciona.
+- Mali/Exynos: usa solo el driver del sistema. Mali-G57 puede perder la GPU tras ~25 s; Mali-G615 es inestable. Trabajo en progreso.
+- - Mali: algunos dispositivos Mali ya lo corren con diversos drivers (sistema o personalizados como PanVK), pero aún puede presentar problemas de rendimiento, pantalla negra o inestabilidad según el modelo y driver.
+
+## Problemas conocidos
+- Las texturas pueden parpadear en blanco en Adreno 610/725.
+- Falta audio de voces en cinemáticas.
+- El rendimiento varía según dispositivo/perfil; usa el preset bajo en GPUs débiles.
+
+## Reportes de fallos
+Envía el ZIP de reporte desde la app junto con tu GPU, driver (sistema/personalizado), perfil, y si ves imagen, pantalla negra, parpadeo o cierre.
+Telegram: https://t.me/+yM3P7QXXfGs2NzVh
 
 ### Instalación
 1. Descarga el APK desde los archivos de esta release.
