@@ -1,4 +1,4 @@
-# ALMR-Liddell (`v0.5.3-beta`)
+# ALMR-Liddell (`v0.8.0-beta`)
 
 Un port nativo ARM64 para Android de *Alice: Madness Returns*, impulsado por recompilación estática de Xbox 360 mediante ReXGlue y renderizado Vulkan a través de Renut. Llevando el País de las Maravillas a Android.
 
@@ -134,6 +134,30 @@ Telegram: https://t.me/+yM3P7QXXfGs2NzVh
 2. Instálalo encima de tu versión actual para conservar datos; si Android marca conflicto de firma, desinstala la anterior primero e instala este APK.
 3. Abre el lanzador, selecciona tu `.iso` o carpeta del juego (y un driver `.so`/`.zip` o el del sistema) y pulsa **JUGAR**.
 ---
+**Beta v0.8.0 para Android**
+**(`arm64-v8a`) enfocada en guardado rápido, launcher renovado, menor uso de memoria y soporte de DLC.**
+
+### Novedades y cambios desde la v0.5.3
+- **Guardado rápido:** Guarda donde estés y carga el último guardado sin salir del juego. Usa el sistema de guardado del propio juego y comparte espacio con el automático. Alice debe estar de pie en el suelo.
+- **Respaldo de partidas (`.zip`):** Respalda, restaura y deshaz el último guardado rápido desde el lanzador.
+- **Instalador de DLC:** Instala tu propia copia de *Weapons of Madness and Dresses Pack* (6 vestidos y 4 armas). Se equipan en `Menú principal → X Equipar`.
+- **Lanzador rediseñado:** Nuevo diseño en español e inglés, escaneo de compatibilidad y secciones separadas para ajustes y drivers.
+- **Controles táctiles:** Barra de sensibilidad de cámara (0–100 %), opción para volver al lanzador y menú principal más limpio. El control de movimiento tolera mejor los cortes de la pantalla táctil.
+- **Texturas `BC1`–`BC5` directas en GPU:** En equipos compatibles ya no se decodifican en CPU, lo que reduce la memoria y los tirones. Los demás siguen usando la decodificación en CPU.
+- **Menos tirones:** Los pipelines se compilan en segundo plano, con límites de memoria de texturas según la RAM del equipo.
+- **Nuevas opciones de imagen (experimentales):** 60 FPS, resoluciones de 1080p, 1440p y 4K, y escalado nítido.
+- **Correcciones del lanzador:** Se eliminó el aviso falso de «Arranque anterior interrumpido» y ahora avisa cuando los ajustes nuevos requieren reiniciar el juego.
+
+### Incluido, pendiente de confirmar
+- **Sombras dinámicas:** Cambio para eliminar los bloques blancos en las calles de Londres.
+- **Carga desde ISO:** Cambio para los errores al abrirla y soporte para más tipos de imagen.
+- **GPUs Mali y Xclipse (Exynos):** Cambios para evitar cuelgues y cierres.
+
+### Importante
+- Instálala **encima de la versión anterior, sin desinstalar**, para conservar la partida y los archivos del juego.
+- Si el movimiento se corta mientras el teléfono carga, prueba sin el cargador.
+- No incluye el juego ni el DLC. Necesitas tu propia copia.
+- Si algo falla, usa **Reportar un fallo** en el lanzador e indica el modelo de tu teléfono.
 
 ## Notas de rendimiento y comportamiento conocido
 - **Tirones por compilación de shaders y pipelines:** Aunque los 29,701 shaders ya vienen precompilados dentro del APK, el driver Vulkan de tu dispositivo aún debe construir las pipelines locales (`renut_pipelines.bin`) la primera vez que entras a zonas nuevas o activas ciertos efectos visuales. Es normal notar breves caídas de FPS o micro-tirones durante el recorrido inicial; desaparecerán una vez que esas zonas queden guardadas en caché.
